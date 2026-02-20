@@ -23,8 +23,8 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            width: 200px;
-            height: 150px;
+            width: 120px;
+            height: 90px;
             border: 2px solid #00ff00;
             border-radius: 8px;
             z-index: 100;
@@ -36,12 +36,13 @@
             top: 10px;
             left: 10px;
             color: #00ff00;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 8px 10px;
             border-radius: 5px;
-            font-size: 14px;
+            font-size: 11px;
             z-index: 100;
-            min-width: 200px;
+            max-width: 150px;
+            word-wrap: break-word;
         }
         
         #drawing-indicator {
@@ -70,19 +71,24 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
             z-index: 100;
+            justify-content: center;
+            max-width: 90%;
         }
         
         .control-btn {
             background-color: rgba(0, 255, 0, 0.2);
             color: #00ff00;
             border: 2px solid #00ff00;
-            padding: 10px 20px;
+            padding: 8px 15px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 13px;
             transition: all 0.3s;
+            white-space: nowrap;
+            flex: 0 1 auto;
         }
         
         .control-btn:hover {
@@ -101,9 +107,23 @@
             left: 50%;
             transform: translate(-50%, -50%);
             color: #00ff00;
-            font-size: 24px;
+            font-size: 18px;
             text-align: center;
             z-index: 200;
+            padding: 20px;
+            max-width: 90%;
+        }
+        
+        #loading > div:first-child {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        #loading > div:last-child {
+            font-size: 12px;
+            margin-top: 15px;
+            color: #00aa00;
+            line-height: 1.5;
         }
         
         .hidden {
@@ -115,21 +135,105 @@
             bottom: 10px;
             left: 10px;
             color: #00ff00;
-            background-color: rgba(0, 0, 0, 0.7);
-            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 6px 10px;
             border-radius: 5px;
-            font-size: 12px;
+            font-size: 10px;
             z-index: 100;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            #webcam-feed {
+                width: 100px;
+                height: 75px;
+                top: 5px;
+                right: 5px;
+            }
+            
+            #status {
+                top: 5px;
+                left: 5px;
+                font-size: 10px;
+                padding: 6px 8px;
+                max-width: 120px;
+            }
+            
+            #controls {
+                bottom: 10px;
+                gap: 8px;
+                max-width: 95%;
+            }
+            
+            .control-btn {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+            
+            #developer-credit {
+                font-size: 9px;
+                padding: 5px 8px;
+                bottom: 5px;
+                left: 5px;
+            }
+            
+            #loading {
+                font-size: 16px;
+                padding: 15px;
+            }
+            
+            #loading > div:first-child {
+                font-size: 18px;
+            }
+            
+            #loading > div:last-child {
+                font-size: 11px;
+            }
+            
+            #drawing-indicator {
+                width: 25px;
+                height: 25px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #controls {
+                bottom: 80px;
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+            
+            .control-btn {
+                width: 140px;
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+            
+            #developer-credit {
+                bottom: 5px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Touch device optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .control-btn {
+                padding: 10px 15px;
+                font-size: 13px;
+                min-height: 40px;
+            }
         }
     </style>
 </head>
 <body>
     <div id="loading">
-        <div>Initializing Hand Tracking System...</div>
+        <div>Initializing Hand Tracking...</div>
         <div id="loading-dots">...</div>
-        <div style="font-size: 14px; margin-top: 20px; color: #00aa00;">
-            Show your hand to camera to draw naturally<br>
-            Press 'V' to see hand detection, 'C' to clear
+        <div>
+            Show your hand to camera to draw<br>
+            Press buttons to change mode
         </div>
     </div>
     
@@ -147,11 +251,11 @@
     </div>
 
     <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
     
     <!-- MediaPipe Hands -->
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js"></script>
     
     <script src="main.js"></script>
 </body>
